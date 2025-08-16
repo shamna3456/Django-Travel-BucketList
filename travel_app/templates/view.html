@@ -1,0 +1,27 @@
+{% extends 'userpage.html' %}
+{% block destination %}
+<section id="destinations" class="py-5">
+    <div class="container">
+       
+        <div class="row d-flex justify-content-center ">
+            
+             <h2 class="text-center mb-4">{{travel.Destination_Name}}</h2>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <img src="{{travel.Image.url}}" class="card-img-top" alt="Paris">
+                    <div class="card-body">
+                        
+                        <p class="card-text ">{{travel.Description}}</p>
+                        <p class="card-text text-danger">{{travel.Price}}</p>
+                        <p class="card-text text-decoration-underline">{{travel.Status}}</p>
+                       <a href="{% url 'update' travel.id %}" class="btn btn-info">Edit</a>
+                       <a href="{% url 'del' travel.id %}" class="btn btn-secondary">Delete</a>
+                    </div>
+                </div>
+            </div>
+           
+               
+        </div>
+    </div>
+</section>
+{% endblock %}

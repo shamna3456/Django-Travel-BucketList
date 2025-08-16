@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero {
+            background: url('{% static "img/img2.jpg" %}') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        .navbar-scrolled {
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            transition: background-color 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top mb-5" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'user' %}">Travel Explorer</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="{% url 'user' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#add">Add a Destination</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div>
+        <h1>My Travel Bucket List</h1>
+        <p>Adventure Awaits – Your Journey Starts Here</p>
+        
+    </div>
+</section>
+{% if messages %}
+
+        {% for i in messages %}
+        {% if i.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <strong>{{i|safe}}</strong> 
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"> </button>
+        </div>
+        {% endif %}
+    
+      
+        {% if i.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <strong>{{i}}</strong> 
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"> </button>
+        </div>
+        {% endif %}
+    
+       
+        {% if i.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+          <strong>{{i}}</strong> 
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"> </button>
+        </div>
+        {% endif %}
+    
+        {% endfor %}
+        
+        {% endif %}
+
+{% block destination %}
+<!-- add -->
+<div class="d-flex flex-column justify-content-center align-items-center mt-4 mb-5" id="add">
+     <a href="{% url 'add' %}" class="text-decoration-none">
+    <div class="card" style="width: 12rem;">
+      <img src="{% static 'img/add.jpg' %}" class="card-img-top" alt="...">
+       <div class="card-body">
+    <button class="btn btn-danger">ADD A DESTINATION</button>
+       </div>
+    </div>
+ </a>
+</div>
+
+
+<!-- Destinations Section -->
+<section id="destinations" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Travel Destinations</h2>
+        <div class="row">
+            {% for i in list %}
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <img src="{{i.Image.url}}" class="card-img-top" alt="Paris">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bolder text">{{i.Destination_Name}}</h5>
+                        <p class="card-text ">{{i.Description}}</p>
+                        <p class="card-text text-danger">{{i.Price}}</p>
+                        <p class="card-text text-decoration-underline">{{i.Status}}</p>
+                        <p class="card-text">{{i.Date}}</p>
+                        <a href="{% url 'detail' i.id %}" class="btn btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+           {% endfor %} 
+               
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+<!-- Contact Section -->
+<section id="contact" class="bg-dark text-light py-5">
+    <div class="container text-center">
+        <h2>Contact Us</h2>
+        <p>Have questions or want to book your trip? Reach out to us today!</p>
+        <a href="mailto:info@travelexplorer.com" class="btn btn-outline-light">Email Us</a>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.addEventListener('scroll', function () {
+        const navbar = document.getElementById('mainNavbar');
+        if (window.scrollY > 100) {
+            navbar.classList.add('navbar-scrolled');
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends 'userpage.html' %}
+{% block destination %}
+<div class="d-flex flex-column justify-content-center align-items-center mt-5 mb-5">
+<h2>Are you sure you want to delete "{{ object.Destination_Name }}"?</h2>
+<br>
+<form method="post" class="mb-5">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-secondary">Yes, delete</button>
+    <a href="{% url 'detail' object.id  %}" class="btn btn-info ">Cancel</a>
+</form>
+</div>
+{% endblock %}
